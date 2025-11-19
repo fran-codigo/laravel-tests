@@ -11,7 +11,7 @@ class SendWelcomeEmail implements ShouldQueue
 {
     use Queueable;
 
-    public $timeout = 4;
+    public $timeout = 3;
 
     /**
      * Create a new job instance.
