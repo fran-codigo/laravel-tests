@@ -8,7 +8,9 @@ Route::get('/', function () {
     // $job = new SendWelcomeEmail();
     // $job->handle();
 
-    SendWelcomeEmail::dispatch();
+    // SendWelcomeEmail::dispatch();
+    // SendWelcomeEmail::dispatch()->delay(5);
+    SendWelcomeEmail::dispatch()->delay(now()->addSeconds(0.6));
     
     return view('welcome');
 });
