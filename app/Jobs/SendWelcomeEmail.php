@@ -16,9 +16,11 @@ class SendWelcomeEmail implements ShouldQueue
     public $timeout = 2;
 
     // Opción 1 - Cantidad de reintentos si un job falla
-    // public $tries = 3;
+    public $tries = 10;
 
+    // Opcio 1 - Tiempo de espera entre cada reintento
     // public $backoff = 5;
+
 
     /**
      * Create a new job instance.
@@ -47,9 +49,15 @@ class SendWelcomeEmail implements ShouldQueue
     }
 
     // Opción 2 Tries - Hace intentos por la cantidad de tiempo hasta que el job se ejecute correctamente 
-    public function retryUntil(): DateTime
+    // public function retryUntil(): DateTime
+    // {
+    //     info('reintentando');
+    //     return now()->addMinute();
+    // }
+
+    // Opción 2 Backoff - Tiempo de espera entre cada reintento
+    public function backoff(): array
     {
-        info('reintentando');
-        return now()->addMinute();
+        return [1, 5, 10];
     }
 }
