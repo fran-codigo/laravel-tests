@@ -6,12 +6,19 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\Client\ConnectionException;
+use DateTime;
 
 class SendWelcomeEmail implements ShouldQueue
 {
     use Queueable;
 
-    public $timeout = 3;
+    // Tiempo que tarda en ejecutarse un job
+    public $timeout = 2;
+
+    // Opción 1 - Cantidad de reintentos si un job falla
+    // public $tries = 3;
+
+    // public $backoff = 5;
 
     /**
      * Create a new job instance.
@@ -29,11 +36,20 @@ class SendWelcomeEmail implements ShouldQueue
         // Lógica de negocio
         try {
             Http::timeout($this->timeout)
-                ->get('https://tools-httpstatus.pickup-services.com/200?sleep=2000');
+                ->get('https://tools-httpstatus.pickup-services.com/200?sleep=3000');
         } catch (ConnectionException $e) {
-            info(" El job falló como se esperaba: ", $e->getMessage());
+            info(" El job falló como se esperaba: ". $e->getMessage());
+
+            throw $e;
         }
 
         info('Job Finalizado');
+    }
+
+    // Opción 2 Tries - Hace intentos por la cantidad de tiempo hasta que el job se ejecute correctamente 
+    public function retryUntil(): DateTime
+    {
+        info('reintentando');
+        return now()->addMinute();
     }
 }

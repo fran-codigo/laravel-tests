@@ -10,7 +10,8 @@ Route::get('/', function () {
 
     // SendWelcomeEmail::dispatch();
     // SendWelcomeEmail::dispatch()->delay(5);
-    SendWelcomeEmail::dispatch()->delay(now()->addSeconds(0.6));
+    // SendWelcomeEmail::dispatch()->delay(now()->addSeconds(0.6));
+    SendWelcomeEmail::dispatch();
     
     return view('welcome');
 });
